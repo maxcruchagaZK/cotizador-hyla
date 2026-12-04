@@ -2,7 +2,14 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#343434">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Cotizador Hyla">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Cotizador Hyla EST</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -228,6 +235,18 @@ body:not(.has-sample) .panel.carton{display:none}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;display:flex;gap:10px;align-items:center;font:600 15px var(--body);box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:92vw}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:var(--orange);animation:gira 0.9s linear infinite;flex:none}
 @keyframes gira{to{transform:rotate(360deg)}}
+.modelo{margin-bottom:14px}
+.hj.sm span{font-size:14px}.hj.sm b{font-size:18px}
+.exlist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ex{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ex.on .exn{font-weight:700}
+.exn{font-size:16px;line-height:1.25}.exn small{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.exq{display:flex;align-items:center;gap:6px;flex:none}
+.exq button{width:40px;height:40px;border-radius:50%;border:1px solid var(--orange);background:#fff;color:var(--rust);font:400 22px var(--display);cursor:pointer}
+.exq button:disabled{border-color:var(--line);color:#B9AFA7;cursor:default}
+.exq output{min-width:22px;text-align:center;font:600 17px var(--display)}
+.comi{background:var(--sand);padding:12px 14px;font-size:15px;border-left:3px solid var(--orange)}
+.comi b{color:var(--rust)}.comi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .lstrow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lst{min-height:48px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 15px var(--display);color:var(--mute);cursor:pointer}
 .lst[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
@@ -304,6 +323,9 @@ body:not(.has-sample) .panel.carton{display:none}
 {
   "modelo": "Hyla EST",
   "precioLista": 2295000,
+  "nst": {"nombre": "Hyla NST", "precioLista": 1795000, "ventus": false, "pagos": [{"id": "efectivo", "codigo": "TR", "nombre": "Efectivo o transferencia", "detalle": "Pago único", "opciones": [{"id": "efectivo", "nombre": "Efectivo o transferencia", "unidad": null, "plan": "Pago único en efectivo o transferencia", "tramos": [{"min": 1, "max": 1, "precio": 1495000}]}]}, {"id": "cheques", "codigo": "CH", "nombre": "Cheques", "detalle": "1 a 12 cheques", "opciones": [{"id": "cheques", "nombre": "Cheques", "unidad": "cheques", "defecto": 12, "tramos": [{"min": 1, "max": 3, "precio": 1495000}, {"min": 4, "max": 6, "precio": 1595000}, {"min": 7, "max": 12, "precio": 1695000}], "desgloses": {"1": [{"cant": 1, "valor": 1495000}], "3": [{"etiqueta": "Pie", "cant": 1, "valor": 499000}, {"cant": 2, "valor": 498000}], "6": [{"etiqueta": "Pie", "cant": 1, "valor": 270000}, {"cant": 5, "valor": 265000}], "12": [{"etiqueta": "Pie", "cant": 1, "valor": 287000}, {"cant": 11, "valor": 128000}]}}]}, {"id": "tarjeta", "codigo": "TC", "nombre": "Tarjeta de crédito", "detalle": "convenios y cuotas", "opciones": [{"id": "hyla", "nombre": "Convenio Hyla", "detalle": "Cualquier tarjeta Visa, Mastercard, Diners o American Express · sin interés", "unidad": "cuotas", "defecto": 12, "tramos": [{"min": 1, "max": 3, "precio": 1495000}, {"min": 4, "max": 12, "precio": 1595000}]}, {"id": "banco", "nombre": "Convenio Banco", "detalle": "Convenios que el banco del cliente tenga vigentes este mes", "unidad": "cuotas", "interesCliente": true, "nota": "Los bancos publican sus convenios los primeros días de cada mes. El cliente asume el interés bancario.", "tramos": [{"min": 1, "max": 36, "precio": 1495000}]}, {"id": "falabella", "nombre": "Convenio Falabella CMR", "detalle": "Solo con tarjeta CMR · 18 cuotas", "unidad": "cuotas", "tramos": [{"min": 18, "max": 18, "precio": 1795000}]}, {"id": "santander", "nombre": "Convenio Santander", "detalle": "Solo con tarjeta Santander · 19 a 36 cuotas sin interés", "unidad": "cuotas", "defecto": 36, "tramos": [{"min": 19, "max": 36, "precio": 1795000}]}, {"id": "cencosud", "nombre": "Convenio Cencosud Scotiabank", "detalle": "Solo con tarjeta Cencosud Scotiabank · 24 cuotas", "unidad": "cuotas", "tramos": [{"min": 24, "max": 24, "precio": 1795000}]}]}], "verificacion": [{"opcion": "hyla", "n": 3, "cuota": 498333}, {"opcion": "hyla", "n": 6, "cuota": 265833}, {"opcion": "hyla", "n": 12, "cuota": 132917}, {"opcion": "falabella", "n": 18, "cuota": 99722}, {"opcion": "cencosud", "n": 24, "cuota": 74792}, {"opcion": "santander", "n": 36, "cuota": 49861}]},
+  "steamer": {"nombre": "Hyla Steamer", "precioLista": 2295000, "pagos": [{"id": "efectivo", "codigo": "TR", "nombre": "Efectivo o transferencia", "detalle": "Pago único", "opciones": [{"id": "efectivo", "nombre": "Efectivo o transferencia", "unidad": null, "plan": "Pago único en efectivo o transferencia", "tramos": [{"min": 1, "max": 1, "precio": 1995000}]}]}, {"id": "cheques", "codigo": "CH", "nombre": "Cheques", "detalle": "1 a 12 cheques", "opciones": [{"id": "cheques", "nombre": "Cheques", "unidad": "cheques", "defecto": 12, "tramos": [{"min": 1, "max": 3, "precio": 1995000}, {"min": 4, "max": 6, "precio": 2095000}, {"min": 7, "max": 12, "precio": 2195000}], "desgloses": {"1": [{"cant": 1, "valor": 1995000}], "3": [{"etiqueta": "Pie", "cant": 1, "valor": 665000}, {"cant": 2, "valor": 665000}], "6": [{"etiqueta": "Pie", "cant": 1, "valor": 350000}, {"cant": 5, "valor": 349000}], "12": [{"etiqueta": "Pie", "cant": 1, "valor": 303000}, {"cant": 11, "valor": 172000}]}}]}, {"id": "tarjeta", "codigo": "TC", "nombre": "Tarjeta de crédito", "detalle": "convenios y cuotas", "opciones": [{"id": "hyla", "nombre": "Convenio Hyla", "detalle": "Cualquier tarjeta Visa, Mastercard, Diners o American Express · sin interés", "unidad": "cuotas", "defecto": 12, "tramos": [{"min": 1, "max": 3, "precio": 1995000}, {"min": 4, "max": 12, "precio": 2095000}]}, {"id": "banco", "nombre": "Convenio Banco", "detalle": "Convenios que el banco del cliente tenga vigentes este mes", "unidad": "cuotas", "interesCliente": true, "nota": "Los bancos publican sus convenios los primeros días de cada mes. El cliente asume el interés bancario.", "tramos": [{"min": 1, "max": 36, "precio": 1995000}]}, {"id": "falabella", "nombre": "Convenio Falabella CMR", "detalle": "Solo con tarjeta CMR · 18 cuotas", "unidad": "cuotas", "tramos": [{"min": 18, "max": 18, "precio": 2295000}]}, {"id": "santander", "nombre": "Convenio Santander", "detalle": "Solo con tarjeta Santander · 19 a 36 cuotas sin interés", "unidad": "cuotas", "defecto": 36, "tramos": [{"min": 19, "max": 36, "precio": 2295000}]}, {"id": "cencosud", "nombre": "Convenio Cencosud Scotiabank", "detalle": "Solo con tarjeta Cencosud Scotiabank · 24 cuotas", "unidad": "cuotas", "tramos": [{"min": 24, "max": 24, "precio": 2295000}]}]}], "verificacion": [{"opcion": "hyla", "n": 3, "cuota": 665000}, {"opcion": "hyla", "n": 6, "cuota": 349167}, {"opcion": "hyla", "n": 12, "cuota": 174583}, {"opcion": "falabella", "n": 18, "cuota": 127500}, {"opcion": "cencosud", "n": 24, "cuota": 95625}, {"opcion": "santander", "n": 36, "cuota": 63750}]},
+  "extras": [{"id": "aquafresh", "nombre": "Aqua fresh", "precio": 23000, "comision": 0}, {"id": "esen05", "nombre": "Esencias 1/2 litro", "precio": 33000, "comision": 0}, {"id": "esen1", "nombre": "Esencias 1 litro", "precio": 54000, "comision": 0}, {"id": "cajaesen", "nombre": "Caja esencias cítricas y dulces", "precio": 43000, "comision": 0}, {"id": "esenbal", "nombre": "Esencias balsámicas", "precio": 43000, "comision": 0}, {"id": "rapida", "nombre": "Rapidá", "precio": 114000, "comision": 0}, {"id": "aera", "nombre": "Purificador de aire Aera", "precio": 156000, "comision": 0}, {"id": "promoaera", "nombre": "Promo Aera", "precio": 169990, "comision": 0}, {"id": "nimbus", "nombre": "Nimbus", "precio": 354000, "comision": 0}, {"id": "mopas", "nombre": "Set de mopas", "precio": 54000, "comision": 0}, {"id": "ebrush", "nombre": "Electro Brush (todos los modelos)", "precio": 141000, "comision": 0}, {"id": "vidrios", "nombre": "Limpia vidrios", "precio": 75000, "comision": 0}, {"id": "escoba", "nombre": "Escoba", "precio": 38000, "comision": 0}, {"id": "mascota", "nombre": "Cepillo mascota", "precio": 54000, "comision": 0}, {"id": "shampoo", "nombre": "Set shampoo Nimbus", "precio": 30000, "comision": 0}, {"id": "varita", "nombre": "Varita e inflador", "precio": 18000, "comision": 0}, {"id": "bolsa", "nombre": "Bolsa al vacío", "precio": 15000, "comision": 0}, {"id": "plancha", "nombre": "Plancha Steamer", "precio": 195000, "comision": 0}, {"id": "bateador", "nombre": "Cepillo bateador", "precio": 85000, "comision": 0}, {"id": "furry", "nombre": "Hyla Furry Set", "precio": 68400, "comision": 0}, {"id": "duster", "nombre": "Hyla Duster Set", "precio": 48600, "comision": 0}, {"id": "nebula", "nombre": "Hyla Nebula", "precio": 57000, "comision": 0}],
   "ventus": { "nombre": "Ventus", "detalle": "barredor del colchón", "precio": 355000, "invitadosParaRegalo": 8 },
   "pagos": [
     { "id": "efectivo", "codigo": "TR", "nombre": "Efectivo o transferencia", "detalle": "Pago único", "opciones": [
@@ -354,6 +376,9 @@ body:not(.has-sample) .panel.carton{display:none}
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const clp = n => '$' + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const pct = x => (Math.round(x * 1000) / 10).toString().replace('.', ',') + '%';
+DATA.modelos = { est: { id: 'est', nombre: DATA.modelo, precioLista: DATA.precioLista, ventus: true, pagos: DATA.pagos, verificacion: DATA.verificacion }, nst: Object.assign({ id: 'nst' }, DATA.nst) };
+DATA.steamer.id = 'steamer';
+function usarModelo(id) { const m = DATA.modelos[id] || DATA.modelos.est; DATA.modelo = m.nombre; DATA.precioLista = m.precioLista; DATA.pagos = m.pagos; return m; }
 const pagoDe = id => DATA.pagos.find(p => p.id === id);
 const opcionDe = (pagoId, id) => pagoDe(pagoId).opciones.find(o => o.id === id);
 const tramoDe = (op, n) => op.tramos.find(t => n >= t.min && n <= t.max);
@@ -362,37 +387,58 @@ const nPorDefecto = op => (op.defecto ?? rango(op)[0]);
 const planCheques = lineas => lineas.map(c => c.etiqueta === 'Pie' ? 'Pie ' + clp(c.valor)
   : c.cant + (c.cant > 1 ? ' cheques' : ' cheque') + ' de ' + clp(c.valor)).join(' + ');
 
+// Precio de otro equipo (Steamer) con la misma forma de pago; si el número de cuotas no existe en su tabla, usa el más cercano.
+function precioEquipo(prod, pagoId, opId, n) {
+  const pg = prod.pagos.find(p => p.id === pagoId), op = pg && pg.opciones.find(o => o.id === opId); if (!op) return null;
+  const [mn, mx] = rango(op), nn = Math.min(mx, Math.max(mn, n)), t = tramoDe(op, nn);
+  return { precio: t.precio, n: nn, desglose: op.desgloses ? op.desgloses[nn] : null };
+}
+const sumaDesgloses = (a, b) => a && b && a.length === b.length && a.every((x, i) => x.cant === b[i].cant && (x.etiqueta || '') === (b[i].etiqueta || '')) ? a.map((x, i) => Object.assign({}, x, { valor: x.valor + b[i].valor })) : null;
 function quote(s) {
+  const M = usarModelo(s.modelo);
   const pago = pagoDe(s.pago), op = opcionDe(s.pago, s.opcion), t = tramoDe(op, s.n), precio = t.precio;
+  const st = s.steamer ? precioEquipo(DATA.steamer, s.pago, s.opcion, s.n) : null, pst = st ? st.precio : 0;
+  const extras = DATA.extras.filter(x => (s.extras || {})[x.id] > 0).map(x => ({ id: x.id, nombre: x.nombre, cant: s.extras[x.id], precio: x.precio, sub: x.precio * s.extras[x.id], com: x.comision * s.extras[x.id] }));
+  const extrasTotal = extras.reduce((a, x) => a + x.sub, 0), comision = extras.reduce((a, x) => a + x.com, 0);
+  const fin = precio + pst; // lo que se paga con la forma de pago elegida
   let plan, nota = op.nota || null;
   if (op.unidad === 'cheques') {
-    const d = op.desgloses && op.desgloses[s.n];
-    if (d) { plan = planCheques(d); if (op.notas && op.notas[s.n]) nota = op.notas[s.n]; }
-    else { plan = s.n + ' cheques · total ' + clp(precio); nota = 'La lista detalla el pie y los cheques solo para 1, 3, 6 y 12 cheques.'; }
+    const d0 = op.desgloses && op.desgloses[s.n], d = st ? sumaDesgloses(d0, st.desglose) : d0;
+    if (d) { plan = planCheques(d); if (!st && op.notas && op.notas[s.n]) nota = op.notas[s.n]; }
+    else { plan = s.n + ' cheques · total ' + clp(fin); nota = 'La lista detalla el pie y los cheques solo para 1, 3, 6 y 12 cheques.'; }
   } else if (op.unidad === 'cuotas') {
-    plan = op.interesCliente ? t.min + ' a ' + t.max + ' cuotas' : s.n + (s.n > 1 ? ' cuotas' : ' cuota') + ' de ' + clp(precio / s.n);
+    plan = op.interesCliente ? t.min + ' a ' + t.max + ' cuotas' : s.n + (s.n > 1 ? ' cuotas' : ' cuota') + ' de ' + clp(fin / s.n);
   } else { plan = op.plan; }
-  const corto = op.unidad === 'cheques' ? s.n + (s.n > 1 ? ' cheques' : ' cheque') + ' · ' + clp(precio)
-    : op.unidad === 'cuotas' ? op.nombre + ' · ' + plan : op.nombre + ' · ' + clp(precio);
-  const conVentus = s.ventus;
+  if (st && st.n !== s.n) nota = (nota ? nota + ' ' : '') + 'El Steamer en este convenio va en ' + st.n + ' cuotas.';
+  if (extrasTotal) plan += ' + productos extra ' + clp(extrasTotal);
+  const corto = op.unidad === 'cheques' ? s.n + (s.n > 1 ? ' cheques' : ' cheque') + ' · ' + clp(fin)
+    : op.unidad === 'cuotas' ? op.nombre + ' · ' + plan : op.nombre + ' · ' + clp(fin);
+  const conVentus = !!(s.ventus && M.ventus);
   const regalo = conVentus && s.invitados >= DATA.ventus.invitadosParaRegalo;
-  const original = DATA.precioLista + (conVentus ? DATA.ventus.precio : 0);
-  const final = precio + (conVentus && !regalo ? DATA.ventus.precio : 0);
-  return { pago, op, precio, plan, nota, corto, conVentus, regalo, original, final,
-    ahorro: original - final, descuento: DATA.precioLista - precio,
+  const listaEquipo = DATA.precioLista + (conVentus ? DATA.ventus.precio : 0);
+  const original = listaEquipo + (st ? DATA.steamer.precioLista : 0) + extrasTotal;
+  const final = precio + (conVentus && !regalo ? DATA.ventus.precio : 0) + pst + extrasTotal;
+  const equipo = DATA.modelo + (conVentus ? ' + Ventus' : '') + (st ? ' + Steamer' : '') + (extras.length ? ' + ' + extras.length + (extras.length === 1 ? ' producto extra' : ' productos extra') : '');
+  return { modelo: DATA.modelo, M, pago, op, precio, plan, nota, corto, conVentus, regalo, listaEquipo, original, final, equipo,
+    steamer: st ? { precio: pst, lista: DATA.steamer.precioLista } : null, extras, extrasTotal, comision,
+    ahorro: original - final, descuento: (DATA.precioLista - precio) + (st ? DATA.steamer.precioLista - pst : 0),
     faltan: Math.max(0, DATA.ventus.invitadosParaRegalo - s.invitados) };
 }
 function selfCheck() {
   const fallos = [];
-  const ch = opcionDe('cheques', 'cheques');
-  Object.entries(ch.desgloses).forEach(([n, d]) => {
-    const suma = d.reduce((a, c) => a + c.cant * c.valor, 0), p = tramoDe(ch, +n).precio;
-    if (suma !== p) fallos.push('cheques ' + n + ': suma ' + suma + ' ≠ ' + p);
+  [DATA.modelos.est, DATA.modelos.nst, DATA.steamer].forEach(m => {
+    const op = (pid, oid) => m.pagos.find(p => p.id === pid).opciones.find(o => o.id === oid);
+    const ch = op('cheques', 'cheques');
+    Object.entries(ch.desgloses).forEach(([n, d]) => {
+      const suma = d.reduce((a, c) => a + c.cant * c.valor, 0), p = tramoDe(ch, +n).precio;
+      if (suma !== p) fallos.push(m.nombre + ' cheques ' + n + ': suma ' + suma + ' ≠ ' + p);
+    });
+    m.verificacion.forEach(v => {
+      const c = Math.round(tramoDe(op('tarjeta', v.opcion), v.n).precio / v.n);
+      if (c !== v.cuota) fallos.push(m.nombre + ' ' + v.opcion + ' ' + v.n + ': ' + c + ' ≠ ' + v.cuota);
+    });
   });
-  DATA.verificacion.forEach(v => {
-    const c = Math.round(tramoDe(opcionDe('tarjeta', v.opcion), v.n).precio / v.n);
-    if (c !== v.cuota) fallos.push(v.opcion + ' ' + v.n + ': ' + c + ' ≠ ' + v.cuota);
-  });
+  usarModelo('est');
   return fallos;
 }
 window.__fallos = selfCheck();
@@ -401,7 +447,7 @@ if (window.__fallos.length) console.warn('Cotizador: cifras no cuadran', window.
 
 <script>
 /* ===== PANTALLA: solo pinta lo que entrega quote() ===== */
-const state = { view: 'cot', dlMsg: '', saveMsg: '', open: 'detalle', anim: null, ventus: true, invitados: 8, pago: 'tarjeta', opcion: 'hyla', n: 12 };
+const state = { view: 'cot', dlMsg: '', saveMsg: '', open: 'detalle', anim: null, ventus: true, invitados: 8, pago: 'tarjeta', opcion: 'hyla', n: 12, modelo: 'est', steamer: false, extras: {} };
 const $ = id => document.getElementById(id);
 
 function card(id, n, label, summary, body) {
@@ -418,8 +464,8 @@ function bodyVentus(q) {
   const v = DATA.ventus, dots = [];
   const sino = `<div class="seg two" role="group" aria-label="¿Quiere el ${v.nombre}?">
     <button data-key="v-si" data-act="ventus" data-v="1" aria-pressed="${state.ventus}">Sí, con ${v.nombre}<small>${clp(v.precio)} · ${v.detalle}</small></button>
-    <button data-key="v-no" data-act="ventus" data-v="0" aria-pressed="${!state.ventus}">No, sin ${v.nombre}<small>Solo Hyla EST</small></button></div>`;
-  if (!state.ventus) return `<p class="sub">¿Quiere agregar el ${v.nombre}?</p>${sino}<p class="lead">El cliente no lleva el ${v.nombre}. El precio es solo el de Hyla EST.</p>`;
+    <button data-key="v-no" data-act="ventus" data-v="0" aria-pressed="${!state.ventus}">No, sin ${v.nombre}<small>Solo ${DATA.modelo}</small></button></div>`;
+  if (!state.ventus) return `<p class="sub">¿Quiere agregar el ${v.nombre}?</p>${sino}<p class="lead">El cliente no lleva el ${v.nombre}. El precio es solo el de ${DATA.modelo}.</p>`;
   for (let i = 1; i <= v.invitadosParaRegalo; i++)
     dots.push(`<button class="dot" data-key="dot-${i}" data-act="inv" data-n="${i}" aria-pressed="${state.invitados >= i}" aria-label="${i} referido${i > 1 ? 's' : ''}">${i}</button>`);
   return `<p class="sub">¿Quiere agregar el ${v.nombre}?</p>${sino}
@@ -440,7 +486,7 @@ function bodyDetalle(q) {
         <span><span class="n">${o.nombre}</span><span class="d">${o.detalle}</span></span><span class="p">${precios(o)}</span></button>`).join('')}</div>`;
   }
   if (op.unidad && !op.interesCliente && mx > mn) {
-    const u = op.unidad, sub = u === 'cuotas' ? clp(q.precio / state.n) + ' cada una' : 'Total ' + clp(q.precio);
+    const u = op.unidad, tot = q.precio + (q.steamer ? q.steamer.precio : 0), sub = u === 'cuotas' ? clp(tot / state.n) + ' cada una' : 'Total ' + clp(tot);
     html += `<p class="sub">${u === 'cuotas' ? 'Cuotas' : 'Cheques'}</p>
       <div class="stepper"><button data-key="menos" data-act="n" data-d="-1" aria-label="Uno menos"${state.n <= mn ? ' disabled' : ''}>−</button>
         <output aria-live="polite"><b>${state.n}</b> ${u}<small>${sub}</small></output>
@@ -453,23 +499,47 @@ function bodyDetalle(q) {
   return html;
 }
 
+function hojaHTML(q, conSelector) {
+  const sel = conSelector ? `<div class="seg two modelo" role="group" aria-label="Equipo">${['est', 'nst'].map(id => `<button data-key="mod-${id}" data-act="modelo" data-id="${id}" aria-pressed="${state.modelo === id}">${DATA.modelos[id].nombre}<small>${id === 'est' ? 'el más vendido · con Ventus' : 'lista ' + clp(DATA.modelos[id].precioLista)}</small></button>`).join('')}</div>` : '';
+  const multi = q.steamer || q.extras.length;
+  return `<section class="card hoja" aria-label="Valor de lista">${sel}
+      <div class="hj"><span>${q.modelo}</span><b>${clp(DATA.precioLista)}</b></div>
+      ${q.conVentus ? `<div class="hj${q.regalo ? ' tach' : ''}"><span>+ Ventus</span>${q.regalo ? '<em>Regalo</em>' : ''}<b>${clp(DATA.ventus.precio)}</b></div>` : ''}
+      ${q.steamer ? `<div class="hj"><span>+ Steamer</span><b>${clp(q.steamer.lista)}</b></div>` : ''}
+      ${q.extras.map(x => `<div class="hj sm"><span>+ ${esc(x.nombre)}${x.cant > 1 ? ' ×' + x.cant : ''}</span><b>${clp(x.sub)}</b></div>`).join('')}
+      ${q.conVentus || multi ? `<div class="hj-line"></div>
+      <div class="hj${q.regalo && !multi ? ' tach' : ''}"><span>Total</span><b>${clp(q.original)}</b></div>` : ''}
+      ${q.regalo ? `<div class="hj-pay">Con el Ventus de regalo, el ${q.modelo} parte desde <b>${clp(DATA.precioLista)}</b></div>` : ''}
+    </section>`;
+}
+function bodyExtras(q) {
+  const st = precioEquipo(DATA.steamer, state.pago, state.opcion, state.n);
+  const stSum = `<p class="sub">Hyla Steamer</p><div class="seg two" role="group" aria-label="Agregar Steamer">
+    <button data-key="st-no" data-act="steamer" data-v="0" aria-pressed="${!state.steamer}">Sin Steamer<small>solo ${DATA.modelo}</small></button>
+    <button data-key="st-si" data-act="steamer" data-v="1" aria-pressed="${state.steamer}">Con Steamer<small>${clp(st ? st.precio : DATA.steamer.precioLista)} con esta forma de pago</small></button></div>`;
+  const lista = DATA.extras.map(x => { const c = (state.extras || {})[x.id] || 0; return `<div class="ex${c ? ' on' : ''}"><span class="exn">${esc(x.nombre)}<small>${clp(x.precio)}</small></span>
+    <span class="exq"><button data-key="exm-${x.id}" data-act="ex" data-id="${x.id}" data-d="-1" aria-label="Quitar ${esc(x.nombre)}"${c ? '' : ' disabled'}>−</button><output>${c}</output><button data-key="exp-${x.id}" data-act="ex" data-id="${x.id}" data-d="1" aria-label="Agregar ${esc(x.nombre)}">+</button></span></div>`; }).join('');
+  return stSum + `<p class="sub">Productos asociados (precio cliente)</p><div class="exlist">${lista}</div>
+    ${q.comision ? `<p class="comi">Tu comisión por productos extra: <b>${clp(q.comision)}</b><small>Solo la ves tú; no aparece en la Propuesta ni en los informes.</small></p>` : ''}`;
+}
 function renderSteps(q) {
   const titulo = state.pago === 'tarjeta' ? 'Convenio y cuotas' : state.pago === 'cheques' ? 'Cantidad de cheques' : 'Pago';
   const fs = fichaSel();
   $('steps').innerHTML =
     `<section class="card cliente"><label for="c-cliente">Cliente</label><input id="c-cliente" data-key="c-cliente" data-f="cliente" value="${esc(fs ? fs.cliente : '')}" placeholder="Nombre del cliente (opcional)" autocomplete="off"></section>` +
-    `<section class="card hoja" aria-label="Valor Hyla EST y Ventus">
-      <div class="hj"><span>Hyla EST</span><b>${clp(DATA.precioLista)}</b></div>
-      ${q.conVentus ? `<div class="hj${q.regalo ? ' tach' : ''}"><span>+ Ventus</span>${q.regalo ? '<em>Regalo</em>' : ''}<b>${clp(DATA.ventus.precio)}</b></div>
-      <div class="hj-line"></div>
-      <div class="hj${q.regalo ? ' tach' : ''}"><span>Total</span><b>${clp(q.original)}</b></div>` : ''}
-      ${q.regalo ? `<div class="hj-pay">Con el Ventus de regalo partes desde <b>${clp(DATA.precioLista)}</b></div>` : ''}
-    </section>` +
-    card('ventus', 2, '¿Quiere el ' + DATA.ventus.nombre + '?', !q.conVentus ? 'No, sin ' + DATA.ventus.nombre : q.regalo ? 'Sí · ' + state.invitados + ' referidos · de regalo' : 'Sí · ' + state.invitados + ' referido' + (state.invitados === 1 ? '' : 's') + ' · ' + clp(DATA.ventus.precio), bodyVentus(q)) +
-    card('pago', 3, 'Forma de pago', q.pago.nombre, bodyPago()) +
-    card('detalle', 4, titulo, q.corto, bodyDetalle(q));
+    hojaHTML(q, true) +
+    (q.M.ventus ? card('ventus', 2, '¿Quiere el ' + DATA.ventus.nombre + '?', !q.conVentus ? 'No, sin ' + DATA.ventus.nombre : q.regalo ? 'Sí · ' + state.invitados + ' referidos · de regalo' : 'Sí · ' + state.invitados + ' referido' + (state.invitados === 1 ? '' : 's') + ' · ' + clp(DATA.ventus.precio), bodyVentus(q)) : '') +
+    card('pago', q.M.ventus ? 3 : 2, 'Forma de pago', q.pago.nombre, bodyPago()) +
+    card('detalle', q.M.ventus ? 4 : 3, titulo, q.corto, bodyDetalle(q)) +
+    card('extras', q.M.ventus ? 5 : 4, 'Productos extra (opcional)', !q.steamer && !q.extras.length ? 'Ninguno' : [q.steamer ? 'Steamer' : '', q.extras.length ? q.extras.reduce((a, x) => a + x.cant, 0) + ' productos' : ''].filter(Boolean).join(' + ') + ' · ' + clp((q.steamer ? q.steamer.precio : 0) + q.extrasTotal), bodyExtras(q));
 }
 
+function filasResult(q) {
+  return `<div><dt>${q.conVentus ? q.modelo + ' + Ventus' : q.modelo}</dt><dd>${clp(q.listaEquipo)}</dd></div>
+      ${q.steamer ? `<div><dt>Hyla Steamer</dt><dd>${clp(q.steamer.lista)}</dd></div>` : ''}
+      ${q.extrasTotal ? `<div><dt>Productos extra</dt><dd>${clp(q.extrasTotal)}</dd></div>` : ''}
+      ${q.regalo ? `<div class="g"><dt>Ventus de regalo</dt><dd>−${clp(DATA.ventus.precio)}</dd></div>` : ''}`;
+}
 function renderResult(q) {
   const w = Math.max(30, Math.round(q.final / q.original * 100));
   const ahorroPill = q.ahorro > 0 ? `<span class="pill">Ahorras ${clp(q.ahorro)} · ${pct(q.ahorro / q.original)}</span>` : `<span class="pill neutral">Sin ahorro sobre el valor de lista</span>`;
@@ -483,8 +553,7 @@ function renderResult(q) {
       <div class="bar2" style="width:${w}%">Pagas · ${clp(q.final)}</div>
     </div>
     <dl class="rows">
-      <div><dt>${q.conVentus ? 'Hyla EST + Ventus' : 'Hyla EST'}</dt><dd>${clp(q.original)}</dd></div>
-      ${q.regalo ? `<div class="g"><dt>Ventus de regalo</dt><dd>−${clp(DATA.ventus.precio)}</dd></div>` : ''}
+      ${filasResult(q)}
       ${desc}
       <div class="t"><dt>Precio final</dt><dd>${clp(q.final)}</dd></div>
     </dl>
@@ -498,8 +567,8 @@ function renderResult(q) {
 }
 
 function textoCotizacion(q) {
-  return ['Cotización Hyla EST (Lista 2026)',
-    (q.conVentus ? 'Valor sin beneficios (Hyla EST + Ventus): ' : 'Valor Hyla EST: ') + clp(q.original),
+  return ['Cotización ' + q.equipo + ' (Lista 2026)',
+    'Valor sin beneficios: ' + clp(q.original),
     !q.conVentus ? 'Sin Ventus' : q.regalo ? 'Ventus de regalo con ' + state.invitados + ' referidos' : 'Ventus incluido: ' + clp(DATA.ventus.precio),
     'Forma de pago: ' + q.pago.nombre + (q.pago.opciones.length > 1 ? ' · ' + q.op.nombre : ''),
     'Detalle: ' + q.plan,
@@ -512,22 +581,16 @@ function renderCliente() {
   const el = $('cliente'); if (!el) return;
   const q = quote(state), f = fichaSel(), nom = f && f.cliente ? f.cliente.trim() : '';
   const w = Math.max(30, Math.round(q.final / q.original * 100));
-  const hoja = `<section class="card hoja" aria-label="Valor Hyla EST y Ventus">
-      <div class="hj"><span>Hyla EST</span><b>${clp(DATA.precioLista)}</b></div>
-      ${q.conVentus ? `<div class="hj${q.regalo ? ' tach' : ''}"><span>+ Ventus</span>${q.regalo ? '<em>Regalo</em>' : ''}<b>${clp(DATA.ventus.precio)}</b></div>
-      <div class="hj-line"></div>
-      <div class="hj${q.regalo ? ' tach' : ''}"><span>Total</span><b>${clp(q.original)}</b></div>` : ''}
-    </section>`;
+  const hoja = hojaHTML(q, false);
   const desc = q.descuento > 0 ? `<div class="g"><dt>Descuento por forma de pago</dt><dd>−${clp(q.descuento)}</dd></div>` : '';
-  el.innerHTML = `<section class="cv-head"><small>Cotización Hyla EST</small><h2>${nom ? esc(nom) : 'Tu cotización'}</h2><span>${fechaCL(f && f.fecha ? f.fecha : hoy())}</span></section>
+  el.innerHTML = `<section class="cv-head"><small>Cotización ${esc(q.modelo)}</small><h2>${nom ? esc(nom) : 'Tu cotización'}</h2><span>${fechaCL(f && f.fecha ? f.fecha : hoy())}</span></section>
     ${hoja}
     <section class="card cv-pago"><small>Forma de pago</small><b>${esc(q.pago.nombre + (q.pago.opciones.length > 1 ? ' · ' + q.op.nombre : ''))}</b><p>${esc(q.plan)}</p>${q.nota ? '<p class="note">' + esc(q.nota) + '</p>' : ''}</section>
     <section class="result" aria-label="Precio final">
       <div><div class="lbl">Precio final</div><div class="final">${clp(q.final)}</div></div>
       ${q.ahorro > 0 ? `<span class="pill">Ahorras ${clp(q.ahorro)} · ${pct(q.ahorro / q.original)}</span>` : ''}
       <div class="bars" aria-hidden="true"><div class="bar1">Sin beneficios · ${clp(q.original)}</div><div class="bar2" style="width:${w}%">Pagas · ${clp(q.final)}</div></div>
-      <dl class="rows"><div><dt>${q.conVentus ? 'Hyla EST + Ventus' : 'Hyla EST'}</dt><dd>${clp(q.original)}</dd></div>
-        ${q.regalo ? `<div class="g"><dt>Ventus de regalo</dt><dd>−${clp(DATA.ventus.precio)}</dd></div>` : ''}${desc}
+      <dl class="rows">${filasResult(q)}${desc}
         <div class="t"><dt>Precio final</dt><dd>${clp(q.final)}</dd></div></dl>
     </section>
     ${DL ? '<button class="btn dark cv-dl" data-key="dl2" data-act="dl">Descargar cotización</button>' : ''}
@@ -548,6 +611,13 @@ document.addEventListener('click', e => {
   if (['cod', 'ficha', 'nueva', 'del', 'xlsx', 'reset', 'savecot', 'abrir', 'addref', 'delref', 'listo', 'dlal', 'opt', 'codcli', 'fmt'].includes(act)) return;
   if (act === 'toggle') { state.open = state.open === b.dataset.id ? null : b.dataset.id; state.anim = state.open; }
   else if (act === 'ventus') { state.ventus = b.dataset.v === '1'; }
+  else if (act === 'modelo') {
+    state.modelo = b.dataset.id; usarModelo(state.modelo);
+    const op = opcionDe(state.pago, state.opcion), [mn, mx] = rango(op); state.n = Math.min(mx, Math.max(mn, state.n));
+    if (state.open === 'ventus' && !DATA.modelos[state.modelo].ventus) state.open = 'pago';
+  }
+  else if (act === 'steamer') { state.steamer = b.dataset.v === '1'; }
+  else if (act === 'ex') { const id = b.dataset.id; state.extras = Object.assign({}, state.extras); state.extras[id] = Math.max(0, (state.extras[id] || 0) + +b.dataset.d); if (!state.extras[id]) delete state.extras[id]; }
   else if (act === 'inv') { const n = +b.dataset.n; state.invitados = state.invitados === n ? n - 1 : n; }
   else if (act === 'pago') {
     state.pago = b.dataset.id; state.opcion = pagoDe(state.pago).opciones[0].id;
@@ -573,7 +643,12 @@ document.addEventListener('click', e => {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let DL = null;
 // Fuera de Claude (por ejemplo en GitHub Pages) se descarga con un enlace normal del navegador.
-if (!window.claude) DL = { save: async ({ filename, data }) => { const u = URL.createObjectURL(data), a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return { status: 'saved' }; } };            // capacidad "downloads": null = no disponible
+if (!window.claude) DL = { save: async ({ filename, data }) => {
+  // En iPhone (app instalada) se abre la hoja de compartir: Guardar en Archivos, WhatsApp, Mail…
+  try { const file = new File([data], filename, { type: data.type || 'application/octet-stream' });
+    if (/iPhone|iPad|Android/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: filename }); return { status: 'saved' }; } }
+  catch (e) { if (e && e.name === 'AbortError') return { status: 'cancelled' }; }
+  const u = URL.createObjectURL(data), a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return { status: 'saved' }; } };            // capacidad "downloads": null = no disponible
 const hoy = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const fechaCL = iso => iso.split('-').reverse().join('-');
 try { if (window.claude && claude.use) claude.use('downloads').then(d => { DL = d || null; if (DL) render(); }, () => {}); } catch (e) {}
@@ -600,7 +675,7 @@ async function dibujarCotizacion(q) {
     ctx.fillStyle = '#343434'; ctx.fillRect(0, 0, W, 170); ctx.fillStyle = '#DE6640'; ctx.fillRect(0, 170, W, 4);
     let lx = P;
     if (logo) { const hh = 96, ww = logo.width / logo.height * hh; ctx.drawImage(logo, P, 37, ww, hh); lx = P + ww + 28; }
-    T('Cotizador', lx, 90, DISP(48, 300), '#fff'); { ctx.font = DISP(48, 300); const wc = ctx.measureText('Cotizador ').width; T('Hyla EST', lx + wc, 90, SERIF(44), '#DE6640'); }
+    T('Cotizador', lx, 90, DISP(48, 300), '#fff'); { ctx.font = DISP(48, 300); const wc = ctx.measureText('Cotizador ').width; T('Hyla', lx + wc, 90, SERIF(44), '#DE6640'); }
     T('Lista de precios 2026', lx, 128, BODY(400, 22), '#E2D8CF');
     T(fechaCL(hoyIso), W - P, 90, BODY(600, 22), '#E2D8CF', 'right');
     const cli = fichaSel() && fichaSel().cliente ? fichaSel().cliente.trim() : '';
@@ -614,13 +689,16 @@ async function dibujarCotizacion(q) {
       if (tach) { ctx.strokeStyle = '#DE6640'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(P - 4, y - 10); ctx.lineTo(P + wl + 4, y - 10); ctx.moveTo(W - P - wm - 6, y - 12); ctx.lineTo(W - P + 4, y - 12); ctx.stroke(); }
       y += 74;
     };
-    fila('Hyla EST', clp(DATA.precioLista), false);
-    if (q.conVentus) {
-      fila('+ Ventus', clp(DATA.ventus.precio), q.regalo, q.regalo ? 'Regalo' : null);
+    fila(q.modelo, clp(DATA.precioLista), false);
+    if (q.conVentus) fila('+ Ventus', clp(DATA.ventus.precio), q.regalo, q.regalo ? 'Regalo' : null);
+    if (q.steamer) fila('+ Steamer', clp(q.steamer.lista), false);
+    if (q.extrasTotal) fila('+ Productos extra', clp(q.extrasTotal), false);
+    if (q.conVentus || q.steamer || q.extrasTotal) {
       ctx.fillStyle = '#343434'; ctx.fillRect(P, y - 46, W - 2 * P, 2); y += 4;
-      fila('Total', clp(q.original), q.regalo);
+      fila('Total', clp(q.original), q.regalo && !q.steamer && !q.extrasTotal);
       if (q.regalo) { T('Con ' + state.invitados + ' referidos el Ventus queda de regalo', P, y - 20, BODY(700, 24), '#B44A27'); y += 20; }
     }
+    if (q.extras.length) { y = wrap(q.extras.map(x => x.nombre + (x.cant > 1 ? ' ×' + x.cant : '')).join(', '), P, y - 10, W - 2 * P, 28, BODY(400, 20), '#6E655F') + 10; }
     y += 6; ctx.fillStyle = '#E3D9CF'; ctx.fillRect(P, y, W - 2 * P, 2); y += 46;
     T('Forma de pago', P, y, SERIF(24, true), '#B44A27'); y += 46;
     T(q.pago.nombre + (q.pago.opciones.length > 1 ? ' · ' + q.op.nombre : ''), P, y, SERIF(34), '#343434'); y += 18;
@@ -639,13 +717,15 @@ async function dibujarCotizacion(q) {
     rr(ix, y, iw, 56, 0, '#4A4543'); T('Sin beneficios · ' + clp(q.original), ix + 18, y + 36, BODY(700, 22), '#fff'); y += 68;
     rr(ix, y, iw * w2, 56, 0, '#C24E2B'); ctx.save(); ctx.beginPath(); ctx.rect(ix, y, iw * w2, 56); ctx.clip(); T('Pagas · ' + clp(q.final), ix + 18, y + 36, BODY(700, 22), '#fff'); ctx.restore(); y += 56 + 64;
     const lin = (a, b, col, big) => { ctx.fillStyle = '#57504C'; ctx.fillRect(ix, y - 38, iw, 2); T(a, ix, y, BODY(big ? 800 : 400, big ? 26 : 23), big ? '#fff' : '#D8CEC6'); T(b, ix + iw, y, BODY(700, big ? 28 : 23), col, 'right'); y += 52; };
-    lin(q.conVentus ? 'Hyla EST + Ventus' : 'Hyla EST', clp(q.original), '#fff');
+    lin(q.conVentus ? q.modelo + ' + Ventus' : q.modelo, clp(q.listaEquipo), '#fff');
+    if (q.steamer) lin('Hyla Steamer', clp(q.steamer.lista), '#fff');
+    if (q.extrasTotal) lin('Productos extra', clp(q.extrasTotal), '#fff');
     if (q.regalo) lin('Ventus de regalo', '−' + clp(DATA.ventus.precio), '#F2A88C');
     if (q.descuento > 0) lin('Descuento por forma de pago', '−' + clp(q.descuento), '#F2A88C');
     lin('Precio final', clp(q.final), '#fff', true);
     panelH = y - py - 14; y = py + panelH + 44;
     const ej = fichaSel() && fichaSel().ejecutivo ? fichaSel().ejecutivo.trim() : '';
-    y = wrap('Valores según la Lista de precios 2026, Modelo EST. Cotización generada el ' + fechaCL(hoyIso) + '.', P, y, W - 2 * P, 26, BODY(400, 18), '#6E655F');
+    y = wrap('Valores según la Lista de precios 2026 de Hyla Chile (' + q.equipo + '). Cotización generada el ' + fechaCL(hoyIso) + '.', P, y, W - 2 * P, 26, BODY(400, 18), '#6E655F');
     return y + 24;
   };
   const m = document.createElement('canvas'); m.width = W; m.height = 10; run(m.getContext('2d'));
@@ -666,10 +746,10 @@ async function descargarCotizacion() {
   if (!DL) return;
   setDlMsg('Preparando imagen…');
   try {
-    const cv = await dibujarCotizacion(quote(state));
+    const q0 = quote(state), cv = await dibujarCotizacion(q0);
     const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     if (!blob) throw new Error('png');
-    const r = await DL.save({ filename: 'Cotizacion Hyla EST ' + hoy() + '.png', data: blob });
+    const r = await DL.save({ filename: 'Cotizacion ' + q0.modelo + ' ' + hoy() + '.png', data: blob });
     setDlMsg(r && r.status === 'saved' ? 'Cotización descargada ✓' : '');
   } catch (e) { setDlMsg(errDescarga(e)); }
 }
@@ -748,15 +828,16 @@ function nuevaVisita(vista) {
 function setSaveMsg(t) { state.saveMsg = t; const el = $('savemsg'); if (el) el.textContent = t; }
 function guardarCot() {
   const f = fichaSel(); if (!f) return; const q = quote(state);
-  f.cot = { s: { ventus: state.ventus, invitados: state.invitados, pago: state.pago, opcion: state.opcion, n: state.n },
-    final: q.final, original: q.original, ahorro: q.ahorro, regalo: q.regalo, conVentus: q.conVentus,
+  f.cot = { s: { ventus: state.ventus, invitados: state.invitados, pago: state.pago, opcion: state.opcion, n: state.n, modelo: state.modelo, steamer: state.steamer, extras: Object.assign({}, state.extras) },
+    final: q.final, original: q.original, ahorro: q.ahorro, regalo: q.regalo, conVentus: q.conVentus, modelo: q.modelo, equipo: q.equipo, steamer: !!q.steamer,
+    extras: q.extras.map(x => ({ nombre: x.nombre, cant: x.cant, sub: x.sub })), extrasTotal: q.extrasTotal, comision: q.comision,
     pago: q.pago.nombre + (q.pago.opciones.length > 1 ? ' · ' + q.op.nombre : ''), plan: q.plan, guardada: Date.now() };
   tocar(f); actualizarContador();
   setSaveMsg(store.col ? 'Visita guardada en tu cuenta ✓' : 'Visita guardada en este dispositivo ✓');
 }
 function abrirCot(id) {
   const f = store.fichas.find(x => x.id === id); if (!f || !f.cot) return;
-  Object.assign(state, f.cot.s, { open: 'detalle', anim: null, dlMsg: '', saveMsg: '' }); store.sel = f.id; setView('cot'); render();
+  Object.assign(state, { modelo: 'est', steamer: false, extras: {} }, f.cot.s, { open: 'detalle', anim: null, dlMsg: '', saveMsg: '' }); store.sel = f.id; setView('cot'); render();
 }
 
 
@@ -768,11 +849,11 @@ dest.msg = null; dest.msgFor = null;
 const destSave = () => { try { localStorage.setItem(DESTKEY, JSON.stringify({ email: dest.email, wa: dest.wa, alcance: dest.alcance, dl: dest.dl, fmt: dest.fmt })); } catch (e) {} };
 function mensajeDe(f) {
   const nom = f.cliente || 'sin nombre', n = nComp(f);
-  if (dest.alcance === 'precio') return f.cot ? 'Hola, aquí está la cotización Hyla EST para ' + nom + '.\nPrecio final: ' + clp(f.cot.final) + '\n' + f.cot.pago + ' · ' + f.cot.plan : 'Hola, aquí está la cotización Hyla EST para ' + nom + '.';
+  if (dest.alcance === 'precio') return f.cot ? 'Hola, aquí está la cotización ' + (f.cot.equipo || 'Hyla EST') + ' para ' + nom + '.\nPrecio final: ' + clp(f.cot.final) + '\n' + f.cot.pago + ' · ' + f.cot.plan : 'Hola, aquí está la cotización Hyla para ' + nom + '.';
   if (dest.alcance === 'referidos') return 'Hola, aquí están los referidos de la visita con ' + nom + '.\n' + n + (n === 1 ? ' referido completo' : ' referidos completos') + '.';
   const l = ['Hola, aquí está la información del cliente ' + nom + '.'];
   if (f.res) l.push('Resultado: ' + RES[f.res]);
-  if (f.cot) l.push('Cotización: ' + clp(f.cot.final) + ' · ' + f.cot.pago + ' · ' + f.cot.plan);
+  if (f.cot) l.push('Cotización ' + (f.cot.equipo || 'Hyla EST') + ': ' + clp(f.cot.final) + ' · ' + f.cot.pago + ' · ' + f.cot.plan);
   l.push('Referidos completos: ' + n);
   return l.join('\n');
 }
@@ -794,7 +875,7 @@ async function compartir(canal) {
   const MT = dest.fmt === 'xlsx' ? MIME : 'application/pdf';
   let buf; try { buf = dest.fmt === 'xlsx' ? await libroExcel([f], dest.alcance) : await pdfMovil([f], dest.alcance); } catch (e) { setShare('No se pudo preparar el archivo. Revisa tu conexión e intenta de nuevo.', '', '', true); return; }
   const nombre = nombreArchivo(f), texto = textoMsg(f), blob = new Blob([buf], { type: MT });
-  const asunto = (dest.alcance === 'referidos' ? 'Referidos · ' : dest.alcance === 'precio' ? 'Cotización Hyla EST · ' : 'Información del cliente · ') + (f.cliente || 'sin nombre') + ' · ' + fechaCL(f.fecha);
+  const asunto = (dest.alcance === 'referidos' ? 'Referidos · ' : dest.alcance === 'precio' ? 'Cotización Hyla · ' : 'Información del cliente · ') + (f.cliente || 'sin nombre') + ' · ' + fechaCL(f.fecha);
   if (canal === 'mail') {
     let mcp = null; try { mcp = window.claude && claude.use ? await claude.use('mcp') : null; } catch (e) {}
     if (mcp) {
@@ -851,7 +932,7 @@ function renderDatos(f) {
   const lista = store.fichas.slice().sort((a, b) => porFecha(b, a)).map(x =>
     `<button class="vis" data-key="v-${x.id}" data-act="ficha" data-id="${x.id}" data-s="${esc(textoBusca(x))}" aria-pressed="${x.id === f.id}"${coincide(x, state.q) ? '' : ' hidden'}><span><b>${esc(x.cliente || (esVacia(x) ? 'Visita nueva' : 'Sin nombre'))}</b><small>${lineaVisita(x)}</small></span><span class="pr">${x.cot ? clp(x.cot.final) : ''}</span></button>`).join('');
   const cotPanel = f.cot
-    ? `<div class="panel"><h2>Cotización de esta visita</h2><div class="cotsum"><div><small>Precio final</small><b>${clp(f.cot.final)}</b></div><div><small>Ahorro</small><b class="g">${clp(f.cot.ahorro)}</b></div><div class="w"><small>Forma de pago</small><b>${esc(f.cot.pago)}</b><span>${esc(f.cot.plan)}</span></div></div><button class="btn" data-key="abrir" data-act="abrir" data-id="${f.id}">Abrir en el cotizador</button></div>`
+    ? `<div class="panel"><h2>Cotización de esta visita</h2><div class="cotsum"><div><small>Precio final</small><b>${clp(f.cot.final)}</b></div><div><small>Ahorro</small><b class="g">${clp(f.cot.ahorro)}</b></div><div class="w"><small>Equipo</small><b>${esc(f.cot.equipo || 'Hyla EST')}</b>${f.cot.comision ? '<span>Tu comisión por extras: ' + clp(f.cot.comision) + '</span>' : ''}</div><div class="w"><small>Forma de pago</small><b>${esc(f.cot.pago)}</b><span>${esc(f.cot.plan)}</span></div></div><button class="btn" data-key="abrir" data-act="abrir" data-id="${f.id}">Abrir en el cotizador</button></div>`
     : `<div class="panel"><h2>Cotización de esta visita</h2><p class="lead">Todavía no hay cotización guardada. Haz la cotización y toca "Guardar visita".</p><button class="btn" data-key="ircot" data-act="view" data-v="cot">Ir al cotizador</button></div>`;
   $('datos').innerHTML = `
     <div class="panel"><div class="rtop"><h2 style="flex:1">Visitas</h2><button class="btn dark" data-key="nueva" data-act="nueva">+ Nueva visita</button></div>
@@ -1008,12 +1089,13 @@ async function libroExcel(fs, alc) {
   };
   const vis = fs.map(f => { const c = f.cot; return [fechaDate(f.fecha), f.cliente, f.res ? RES[f.res] : '', f.fonos, f.red, f.ejecutivo, f.hora,
     c ? (c.conVentus === false ? 'Sin Ventus' : c.regalo ? 'De regalo' : 'Con Ventus') : '', c ? c.pago : '', c ? c.plan : '',
-    c ? c.original : null, c ? c.final : null, c ? c.ahorro : null, c && c.original ? c.ahorro / c.original : null, nComp(f), f.refs.filter(r => completo(r) || parcial(r)).length]; });
+    c ? c.original : null, c ? c.final : null, c ? c.ahorro : null, c && c.original ? c.ahorro / c.original : null, nComp(f), f.refs.filter(r => completo(r) || parcial(r)).length,
+    c ? (c.equipo || 'Hyla EST' + (c.conVentus ? ' + Ventus' : '')) : '', c && c.extras && c.extras.length ? c.extras.map(x => x.nombre + (x.cant > 1 ? ' ×' + x.cant : '')).join(', ') : '']; });
   const colsV = [{ t: 'Fecha', w: 12, fmt: 'dd-mm-yyyy' }, { t: 'Cliente', w: 26, bold: true }, { t: 'Resultado', w: 13, bold: true }, { t: 'Fonos', w: 18 }, { t: 'Red social', w: 20 }, { t: 'Ejecutivo', w: 18 }, { t: 'Mejor hora', w: 14 },
     { t: 'Ventus', w: 13 }, { t: 'Forma de pago', w: 30, wrap: true }, { t: 'Detalle del pago', w: 34, wrap: true },
     { t: 'Valor sin beneficios', w: 17, num: true, fmt: CLP }, { t: 'Precio final', w: 16, num: true, fmt: CLP, bold: true }, { t: 'Ahorro', w: 15, num: true, fmt: CLP, verde: true }, { t: 'Ahorro %', w: 10, num: true, fmt: '0.0%' },
-    { t: 'Referidos completos', w: 13, num: true }, { t: 'Referidos anotados', w: 13, num: true }];
-  const wsV = alc === 'referidos' ? null : hoja('Visitas', 'Cotizaciones y visitas · Hyla EST', 'Exportado el ' + fechaCL(hoy()) + ' · ' + fs.length + (fs.length === 1 ? ' visita' : ' visitas') + ' · Lista de precios 2026', colsV, vis, { alto: 36 });
+    { t: 'Referidos completos', w: 13, num: true }, { t: 'Referidos anotados', w: 13, num: true }, { t: 'Equipo', w: 30, wrap: true }, { t: 'Productos extra', w: 34, wrap: true }];
+  const wsV = alc === 'referidos' ? null : hoja('Visitas', 'Cotizaciones y visitas · Hyla', 'Exportado el ' + fechaCL(hoy()) + ' · ' + fs.length + (fs.length === 1 ? ' visita' : ' visitas') + ' · Lista de precios 2026', colsV, vis, { alto: 36 });
   const tr = 4 + vis.length, last = tr - 1;
   if (wsV && vis.length) {
     const sum = (col, val) => { const cell = wsV.getCell(tr, col); cell.value = { formula: 'SUM(' + String.fromCharCode(64 + col) + '4:' + String.fromCharCode(64 + col) + last + ')', result: val }; cell.font = { name: 'Arial', size: 11, bold: true, color: { argb: 'FFFFFFFF' } }; cell.alignment = { horizontal: 'right', vertical: 'middle' }; };
@@ -1281,6 +1363,8 @@ async function pdfMovil(fs, alc) {
         font(8.5, false); doc.setTextColor(216, 206, 198); const vs = 'Valor sin beneficios ', vv = limpia(clp(f.cot.original)); doc.text(vs, M + 4, y + 29.5);
         const xv = M + 4 + doc.getTextWidth(vs); doc.text(vv, xv, y + 29.5); if (f.cot.ahorro > 0) { doc.setDrawColor(...OR); doc.setLineWidth(0.35); doc.line(xv - 0.3, y + 28.5, xv + doc.getTextWidth(vv) + 0.3, y + 28.5); }
         y += 37;
+        dato('Equipo', f.cot.equipo || 'Hyla EST' + (f.cot.conVentus ? ' + Ventus' : ''));
+        if (f.cot.extras && f.cot.extras.length) dato('Productos extra', f.cot.extras.map(x => x.nombre + (x.cant > 1 ? ' ×' + x.cant : '') + ' ' + clp(x.sub)).join(', '));
         dato('Forma de pago', f.cot.pago); dato('Detalle', f.cot.plan);
       }
     }
@@ -1334,5 +1418,6 @@ initRefs();
 render();
 setView('dat');
 </script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
