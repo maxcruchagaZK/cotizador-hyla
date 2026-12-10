@@ -266,6 +266,13 @@ body:not(.has-sample) .panel.carton{display:none}
 .nlist li span{flex:1;white-space:pre-wrap}.nlist small{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .nx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--mute);font-size:20px;cursor:pointer;flex:none}
 .llam{display:block;font-style:normal;font-size:14px;color:var(--rust);font-weight:600;margin-top:2px}
+.chq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chq div{background:var(--soft);padding:8px 10px;border:1px solid var(--line)}
+.chq div.pie{background:var(--sand2,#EFE6DC);border-color:#D9C9B9}
+.chq small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.chq b{font:600 16px var(--display);font-variant-numeric:tabular-nums}
+.cv-pago .chq b{font:600 16px var(--display)}.cv-pago .chq small{font-size:12px}
+.chq .tot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;background:#fff;border-color:var(--ink)}
 .lstrow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lst{min-height:48px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 15px var(--display);color:var(--mute);cursor:pointer}
 .lst[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
@@ -403,6 +410,15 @@ const opcionDe = (pagoId, id) => pagoDe(pagoId).opciones.find(o => o.id === id);
 const tramoDe = (op, n) => op.tramos.find(t => n >= t.min && n <= t.max);
 const rango = op => [Math.min(...op.tramos.map(t => t.min)), Math.max(...op.tramos.map(t => t.max))];
 const nPorDefecto = op => (op.defecto ?? rango(op)[0]);
+// Reparto en partes iguales, redondeado a miles; el pie absorbe la diferencia.
+function repartoCheques(total, n) {
+  if (n <= 1) return [{ cant: 1, valor: total }];
+  const c = Math.floor(total / n / 1000) * 1000;
+  return [{ etiqueta: 'Pie', cant: 1, valor: total - c * (n - 1) }, { cant: n - 1, valor: c }];
+}
+// Lista de cada cheque: [{num, valor, pie}]
+const listaCheques = d => { const out = []; d.forEach(l => { for (let i = 0; i < l.cant; i++) out.push({ num: out.length + 1, valor: l.valor, pie: l.etiqueta === 'Pie' && i === 0 }); }); return out; };
+const tablaCheques = q => q.cheques && q.cheques.length > 1 ? `<div class="chq" role="list" aria-label="Monto de cada cheque">${q.cheques.map(c => `<div role="listitem"${c.pie ? ' class="pie"' : ''}><small>${c.pie ? 'Pie · cheque 1' : 'Cheque ' + c.num}</small><b>${clp(c.valor)}</b></div>`).join('')}<div class="tot"><small>Total en cheques</small><b>${clp(q.cheques.reduce((a, c) => a + c.valor, 0))}</b></div></div>` : '';
 const planCheques = lineas => lineas.map(c => c.etiqueta === 'Pie' ? 'Pie ' + clp(c.valor)
   : c.cant + (c.cant > 1 ? ' cheques' : ' cheque') + ' de ' + clp(c.valor)).join(' + ');
 
@@ -420,11 +436,11 @@ function quote(s) {
   const extras = DATA.extras.filter(x => (s.extras || {})[x.id] > 0).map(x => ({ id: x.id, nombre: x.nombre, cant: s.extras[x.id], precio: x.precio, sub: x.precio * s.extras[x.id], com: x.comision * s.extras[x.id] }));
   const extrasTotal = extras.reduce((a, x) => a + x.sub, 0), comision = extras.reduce((a, x) => a + x.com, 0);
   const fin = precio + pst; // lo que se paga con la forma de pago elegida
-  let plan, nota = op.nota || null;
+  let plan, nota = op.nota || null, cheques = null, notaInterna = false;
   if (op.unidad === 'cheques') {
     const d0 = op.desgloses && op.desgloses[s.n], d = st ? sumaDesgloses(d0, st.desglose) : d0;
-    if (d) { plan = planCheques(d); if (!st && op.notas && op.notas[s.n]) nota = op.notas[s.n]; }
-    else { plan = s.n + ' cheques · total ' + clp(fin); nota = 'La lista detalla el pie y los cheques solo para 1, 3, 6 y 12 cheques.'; }
+    if (d) { cheques = d; plan = planCheques(d); if (!st && op.notas && op.notas[s.n]) nota = op.notas[s.n]; }
+    else { cheques = repartoCheques(fin, s.n); plan = planCheques(cheques); notaInterna = true; nota = (d0 ? 'Con el Steamer sumado, los ' + s.n + ' cheques' : 'La lista oficial detalla 1, 3, 6 y 12 cheques. Para ' + s.n + ' cheques los montos') + ' se reparten en partes iguales (el pie ajusta los pesos); confírmalos antes de cerrar.'; }
   } else if (op.unidad === 'cuotas') {
     plan = op.interesCliente ? t.min + ' a ' + t.max + ' cuotas' : s.n + (s.n > 1 ? ' cuotas' : ' cuota') + ' de ' + clp(fin / s.n);
   } else { plan = op.plan; }
@@ -438,7 +454,7 @@ function quote(s) {
   const original = listaEquipo + (st ? DATA.steamer.precioLista : 0) + extrasTotal;
   const final = precio + (conVentus && !regalo ? DATA.ventus.precio : 0) + pst + extrasTotal;
   const equipo = DATA.modelo + (conVentus ? ' + Ventus' : '') + (st ? ' + Steamer' : '') + (extras.length ? ' + ' + extras.length + (extras.length === 1 ? ' producto extra' : ' productos extra') : '');
-  return { modelo: DATA.modelo, M, pago, op, precio, plan, nota, corto, conVentus, regalo, listaEquipo, original, final, equipo,
+  return { modelo: DATA.modelo, M, pago, op, precio, plan, nota, notaInterna, cheques: cheques ? listaCheques(cheques) : null, corto, conVentus, regalo, listaEquipo, original, final, equipo,
     steamer: st ? { precio: pst, lista: DATA.steamer.precioLista } : null, extras, extrasTotal, comision,
     ahorro: original - final, descuento: (DATA.precioLista - precio) + (st ? DATA.steamer.precioLista - pst : 0),
     faltan: Math.max(0, DATA.ventus.invitadosParaRegalo - s.invitados) };
@@ -514,6 +530,7 @@ function bodyDetalle(q) {
   } else if (!op.unidad) {
     html += `<p class="lead">Pago único de <b>${clp(q.precio)}</b>, en efectivo o por transferencia.</p>`;
   }
+  html += tablaCheques(q);
   if (q.nota) html += `<p class="note">${q.nota}</p>`;
   return html;
 }
@@ -604,7 +621,7 @@ function renderCliente() {
   const desc = q.descuento > 0 ? `<div class="g"><dt>Descuento por forma de pago</dt><dd>−${clp(q.descuento)}</dd></div>` : '';
   el.innerHTML = `<section class="cv-head"><small>Cotización ${esc(q.modelo)}</small><h2>${nom ? esc(nom) : 'Tu cotización'}</h2><span>${fechaCL(f && f.fecha ? f.fecha : hoy())}</span></section>
     ${hoja}
-    <section class="card cv-pago"><small>Forma de pago</small><b>${esc(q.pago.nombre + (q.pago.opciones.length > 1 ? ' · ' + q.op.nombre : ''))}</b><p>${esc(q.plan)}</p>${q.nota ? '<p class="note">' + esc(q.nota) + '</p>' : ''}</section>
+    <section class="card cv-pago"><small>Forma de pago</small><b>${esc(q.pago.nombre + (q.pago.opciones.length > 1 ? ' · ' + q.op.nombre : ''))}</b><p>${esc(q.plan)}</p>${tablaCheques(q)}${q.nota && !q.notaInterna ? '<p class="note">' + esc(q.nota) + '</p>' : ''}</section>
     <section class="result" aria-label="Precio final">
       <div><div class="lbl">Precio final</div><div class="final">${clp(q.final)}</div></div>
       ${q.ahorro > 0 ? `<span class="pill">Ahorras ${clp(q.ahorro)} · ${pct(q.ahorro / q.original)}</span>` : ''}
@@ -722,7 +739,7 @@ async function dibujarCotizacion(q) {
     T('Forma de pago', P, y, SERIF(24, true), '#B44A27'); y += 46;
     T(q.pago.nombre + (q.pago.opciones.length > 1 ? ' · ' + q.op.nombre : ''), P, y, SERIF(34), '#343434'); y += 18;
     y = wrap(q.plan, P, y + 26, W - 2 * P, 34, BODY(600, 26), '#343434');
-    if (q.nota) y = wrap(q.nota, P, y + 4, W - 2 * P, 28, BODY(600, 21), '#b45309');
+    if (q.nota && !q.notaInterna) y = wrap(q.nota, P, y + 4, W - 2 * P, 28, BODY(600, 21), '#b45309');
     y += 26;
     // panel negro
     const px = 28, pw = W - 56, ix = px + 40, iw = pw - 80, py = y;
@@ -849,7 +866,7 @@ function guardarCot() {
   const f = fichaSel(); if (!f) return; const q = quote(state);
   f.cot = { s: { ventus: state.ventus, invitados: state.invitados, pago: state.pago, opcion: state.opcion, n: state.n, modelo: state.modelo, steamer: state.steamer, extras: Object.assign({}, state.extras) },
     final: q.final, original: q.original, ahorro: q.ahorro, regalo: q.regalo, conVentus: q.conVentus, modelo: q.modelo, equipo: q.equipo, steamer: !!q.steamer,
-    extras: q.extras.map(x => ({ nombre: x.nombre, cant: x.cant, sub: x.sub })), extrasTotal: q.extrasTotal, comision: q.comision,
+    extras: q.extras.map(x => ({ nombre: x.nombre, cant: x.cant, sub: x.sub })), extrasTotal: q.extrasTotal, comision: q.comision, cheques: q.cheques,
     pago: q.pago.nombre + (q.pago.opciones.length > 1 ? ' · ' + q.op.nombre : ''), plan: q.plan, guardada: Date.now() };
   tocar(f); actualizarContador();
   setSaveMsg(store.col ? 'Visita guardada en tu cuenta ✓' : 'Visita guardada en este dispositivo ✓');
@@ -1421,6 +1438,7 @@ async function pdfMovil(fs, alc) {
         dato('Equipo', f.cot.equipo || 'Hyla EST' + (f.cot.conVentus ? ' + Ventus' : ''));
         if (f.cot.extras && f.cot.extras.length) dato('Productos extra', f.cot.extras.map(x => x.nombre + (x.cant > 1 ? ' ×' + x.cant : '') + ' ' + clp(x.sub)).join(', '));
         dato('Forma de pago', f.cot.pago); dato('Detalle', f.cot.plan);
+        if (f.cot.cheques && f.cot.cheques.length > 1) dato('Cada cheque', f.cot.cheques.map(c => (c.pie ? 'Pie' : 'N° ' + c.num) + ': ' + clp(c.valor)).join('   '));
       }
     }
     if (alc === 'referidos') {
