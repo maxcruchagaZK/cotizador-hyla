@@ -247,6 +247,19 @@ body:not(.has-sample) .panel.carton{display:none}
 .exq output{min-width:22px;text-align:center;font:600 17px var(--display)}
 .comi{background:var(--sand);padding:12px 14px;font-size:15px;border-left:3px solid var(--orange)}
 .comi b{color:var(--rust)}.comi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.inicio{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.ini-t{font:400 24px/1.25 var(--serif);margin-bottom:4px}
+.ini{display:flex;flex-direction:column;gap:4px;text-align:left;padding:22px 20px;border:1px solid var(--line);background:#fff;cursor:pointer;min-height:96px}
+.ini b{font:600 22px var(--display)}.ini span{font-size:15px;color:var(--mute)}
+.ini.nuevo{background:var(--ink);border-color:var(--ink);color:#fff}.ini.nuevo span{color:#CFC6BE}
+.ini.nuevo b::after{content:" +";color:var(--orange)}
+.ini:not(.nuevo):hover{border-color:var(--ink)}
+.ini:disabled{opacity:.55;cursor:default}
+.ini.cont{border-style:dashed;min-height:76px;padding:16px 20px}.ini.cont b{font-size:18px}
+.clibar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--soft);border:1px solid var(--line)}
+.clibar span{flex:1;min-width:0}.clibar small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.clibar b{display:block;font:400 20px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clibar .btn.mini{margin-left:0}
 .lstrow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lst{min-height:48px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 15px var(--display);color:var(--mute);cursor:pointer}
 .lst[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
@@ -608,7 +621,7 @@ function render() {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act;
-  if (['cod', 'ficha', 'nueva', 'del', 'xlsx', 'reset', 'savecot', 'abrir', 'addref', 'delref', 'listo', 'dlal', 'opt', 'codcli', 'fmt'].includes(act)) return;
+  if (['cod', 'ficha', 'nueva', 'del', 'xlsx', 'reset', 'savecot', 'abrir', 'addref', 'delref', 'listo', 'dlal', 'opt', 'codcli', 'fmt', 'clinuevo', 'cliantiguo', 'clinicio'].includes(act)) return;
   if (act === 'toggle') { state.open = state.open === b.dataset.id ? null : b.dataset.id; state.anim = state.open; }
   else if (act === 'ventus') { state.ventus = b.dataset.v === '1'; }
   else if (act === 'modelo') {
@@ -823,7 +836,7 @@ function nuevaVisita(vista) {
   const cur = fichaSel();
   Object.assign(state, { ventus: true, invitados: 8, pago: 'tarjeta', opcion: 'hyla', n: 12, open: 'detalle', anim: null, dlMsg: '', saveMsg: '', cartonMsg: '', cartonErr: false, planMsg: '', planErr: false });
   if (!cur || !esVacia(cur)) { const n = fichaNueva(); store.fichas.unshift(n); store.sel = n.id; }
-  store.confirmDel = false; render(); setView(vista || 'cot');
+  store.confirmDel = false; state.cliModo = 'ficha'; render(); setView(vista || 'cot');
 }
 function setSaveMsg(t) { state.saveMsg = t; const el = $('savemsg'); if (el) el.textContent = t; }
 function guardarCot() {
@@ -929,15 +942,30 @@ function renderDatos(f) {
   const demo = F('ejecutivo', 'Agente', { cls: 'wide' }) + D('fecha', 'Fecha de la demo') + F('horaDemo', 'Hora de la demo', { type: 'time' }) + D('fecha2', 'Reagendada para') + F('hora2', 'Hora reagendada', { type: 'time' });
   const refde = F('refDe', 'Referido de', { cls: 'wide' }) + elige('refEsCliente', [['si', 'Sí'], ['no', 'No']], '¿Es cliente Hyla?') + F('refFono', 'Fono', { type: 'tel', mode: 'tel' }) + F('refRelacion', 'Relación') + D('refFechaDemo', 'Fecha de su demo') + F('vendedor', 'Vendedor', { cls: 'wide' });
   const cita = F('citaPor', 'Cita realizada por', { cls: 'wide' }) + F('directora', 'Directora de marketing', { cls: 'wide' }) + elige('con', [['senora', 'Señora'], ['senor', 'Señor']], 'Cita con') + D('fechaCita', 'Fecha de la cita');
-  const lista = store.fichas.slice().sort((a, b) => porFecha(b, a)).map(x =>
+  const guardadas = store.fichas.filter(x => !esVacia(x));
+  const lista = guardadas.slice().sort((a, b) => porFecha(b, a)).map(x =>
     `<button class="vis" data-key="v-${x.id}" data-act="ficha" data-id="${x.id}" data-s="${esc(textoBusca(x))}" aria-pressed="${x.id === f.id}"${coincide(x, state.q) ? '' : ' hidden'}><span><b>${esc(x.cliente || (esVacia(x) ? 'Visita nueva' : 'Sin nombre'))}</b><small>${lineaVisita(x)}</small></span><span class="pr">${x.cot ? clp(x.cot.final) : ''}</span></button>`).join('');
   const cotPanel = f.cot
     ? `<div class="panel"><h2>Cotización de esta visita</h2><div class="cotsum"><div><small>Precio final</small><b>${clp(f.cot.final)}</b></div><div><small>Ahorro</small><b class="g">${clp(f.cot.ahorro)}</b></div><div class="w"><small>Equipo</small><b>${esc(f.cot.equipo || 'Hyla EST')}</b>${f.cot.comision ? '<span>Tu comisión por extras: ' + clp(f.cot.comision) + '</span>' : ''}</div><div class="w"><small>Forma de pago</small><b>${esc(f.cot.pago)}</b><span>${esc(f.cot.plan)}</span></div></div><button class="btn" data-key="abrir" data-act="abrir" data-id="${f.id}">Abrir en el cotizador</button></div>`
     : `<div class="panel"><h2>Cotización de esta visita</h2><p class="lead">Todavía no hay cotización guardada. Haz la cotización y toca "Guardar visita".</p><button class="btn" data-key="ircot" data-act="view" data-v="cot">Ir al cotizador</button></div>`;
+  const modo = state.cliModo || 'inicio';
+  if (modo === 'inicio') {
+    $('datos').innerHTML = `<div class="inicio">
+      <h2 class="ini-t">¿Con quién es la visita?</h2>
+      <button class="ini nuevo" data-key="clinuevo" data-act="clinuevo"><b>Cliente nuevo</b><span>Ficha en blanco. Puedes subir el cartón y se llena sola.</span></button>
+      <button class="ini" data-key="cliantiguo" data-act="cliantiguo"${guardadas.length ? '' : ' disabled'}><b>Cliente antiguo</b><span>${guardadas.length ? 'Buscar entre tus ' + guardadas.length + (guardadas.length === 1 ? ' cliente guardado' : ' clientes guardados') : 'Todavía no tienes clientes guardados'}</span></button>
+      ${!esVacia(f) ? `<button class="ini cont" data-key="clicont" data-act="ficha" data-id="${f.id}"><b>Seguir con ${esc(f.cliente || 'la visita abierta')}</b><span>${lineaVisita(f)}</span></button>` : ''}
+    </div>`;
+    return;
+  }
+  if (modo === 'antiguo') {
+    $('datos').innerHTML = `<div class="panel"><div class="rtop"><button class="btn mini volver" data-key="clinicio" data-act="clinicio">← Volver</button><h2 style="flex:1">Clientes guardados</h2></div>
+      <div class="buscar"><input type="search" id="buscar" data-key="buscar" data-q="1" value="${esc(state.q || '')}" placeholder="Buscar por nombre, teléfono, dirección o fecha" aria-label="Buscar cliente" autocomplete="off"></div>
+      <div class="vlist" role="group" aria-label="Clientes guardados">${lista}</div><p class="hint2" id="sinres"${guardadas.some(x => coincide(x, state.q)) ? ' hidden' : ''}>No hay clientes que coincidan.</p></div>`;
+    return;
+  }
   $('datos').innerHTML = `
-    <div class="panel"><div class="rtop"><h2 style="flex:1">Visitas</h2><button class="btn dark" data-key="nueva" data-act="nueva">+ Nueva visita</button></div>
-      <div class="buscar"><input type="search" id="buscar" data-key="buscar" data-q="1" value="${esc(state.q || '')}" placeholder="Buscar por nombre, teléfono, dirección o fecha" aria-label="Buscar visita" autocomplete="off"></div>
-      <div class="vlist" role="group" aria-label="Visitas guardadas">${lista}</div><p class="hint2" id="sinres"${store.fichas.some(x => coincide(x, state.q)) ? ' hidden' : ''}>No hay visitas que coincidan.</p></div>
+    <div class="clibar"><span><small>${esVacia(f) ? 'Cliente nuevo' : 'Cliente'}</small><b>${esc(f.cliente || (esVacia(f) ? 'Sin nombre todavía' : 'Sin nombre'))}</b></span><button class="btn mini" data-key="clinicio" data-act="clinicio">Cambiar cliente</button></div>
     <div class="panel carton"><div class="cartonrow"><label class="camb big" id="cartonb">📄 Subir cartón<input type="file" accept="image/*,application/pdf" data-carton="1" aria-label="Subir foto, captura o PDF del cartón"></label><span class="cammsg${state.cartonErr ? ' err' : ''}" id="cartonmsg" role="status">${esc(state.cartonMsg || 'Foto, captura o PDF del cartón. Llena los datos de abajo y todo queda editable.')}</span></div></div>
     <div class="panel"><h2>Datos del cliente</h2><div class="grid g6">${cab}</div>
       <div class="fld"><label>Resultado de la visita</label><div class="seg" role="group" aria-label="Resultado de la visita">${Object.entries(RES).map(([k, v]) => `<button data-key="res-${k}" data-act="res" data-v="${k}" aria-pressed="${f.res === k}">${v}</button>`).join('')}</div></div>
@@ -1005,6 +1033,7 @@ document.addEventListener('input', e => {
   if (t.dataset.f) {
     f[t.dataset.f] = t.value;
     document.querySelectorAll('[data-f="' + t.dataset.f + '"]').forEach(o => { if (o !== t) o.value = t.value; });
+    if (t.dataset.f === 'cliente') { const cb = document.querySelector('.clibar b'); if (cb) cb.textContent = t.value || 'Sin nombre todavía'; }
     if (t.dataset.f === 'cliente') { const b = document.querySelector('[data-key="v-' + f.id + '"] b'); if (b) b.textContent = f.cliente || 'Sin nombre'; refrescaMsg(f); }
     tocar(f);
   } else if (t.dataset.r !== undefined) { const i = +t.dataset.r; f.refs[i][t.dataset.k] = t.value; tocar(f); actualizaTarjeta(f, i); }
@@ -1014,8 +1043,10 @@ document.addEventListener('click', e => {
   const f = fichaSel(), act = b.dataset.act;
   if (act === 'cod') { const i = +b.dataset.r, c = b.dataset.c, r = f.refs[i], k = r.cod.indexOf(c); if (k < 0) r.cod.push(c); else r.cod.splice(k, 1); b.setAttribute('aria-pressed', String(k < 0)); tocar(f); actualizaTarjeta(f, i); }
   else if (act === 'listo') { const i = +b.dataset.r; f.refs[i].listo = b.dataset.v === '1'; tocar(f); const g = b.parentNode; g.children[0].setAttribute('aria-pressed', String(f.refs[i].listo)); g.children[1].setAttribute('aria-pressed', String(!f.refs[i].listo)); pintarProgreso(f); }
-  else if (act === 'ficha') { Object.assign(state, { cartonMsg: '', cartonErr: false, planMsg: '', planErr: false }); store.sel = b.dataset.id; store.confirmDel = false; renderRefs(); window.scrollTo(0, 0); }
-  else if (act === 'nueva') nuevaVisita('dat');
+  else if (act === 'ficha') { Object.assign(state, { cartonMsg: '', cartonErr: false, planMsg: '', planErr: false }); store.sel = b.dataset.id; store.confirmDel = false; state.cliModo = 'ficha'; state.q = ''; renderRefs(); window.scrollTo(0, 0); }
+  else if (act === 'nueva' || act === 'clinuevo') nuevaVisita('dat');
+  else if (act === 'cliantiguo') { state.cliModo = 'antiguo'; state.q = ''; renderRefs(); window.scrollTo(0, 0); const bx = $('buscar'); if (bx) bx.focus(); }
+  else if (act === 'clinicio') { state.cliModo = 'inicio'; store.confirmDel = false; renderRefs(); window.scrollTo(0, 0); }
   else if (act === 'reset') nuevaVisita('dat');
   else if (act === 'res') { f.res = f.res === b.dataset.v ? '' : b.dataset.v; tocar(f); renderRefs(); }
   else if (act === 'alcance') { dest.alcance = b.dataset.a; dest.msg = null; destSave(); renderRefs(); }
@@ -1031,7 +1062,7 @@ document.addEventListener('click', e => {
   else if (act === 'del') {
     if (!store.confirmDel) { store.confirmDel = true; renderRefs(); return; }
     store.confirmDel = false; store.fichas = store.fichas.filter(x => x.id !== f.id); store.dirty.add(f.id);
-    if (!store.fichas.length) store.fichas = [fichaNueva()]; store.sel = store.fichas[0].id; lsSave(); setEstado(store.col ? 'guardando' : 'local'); clearTimeout(wTimer); wTimer = setTimeout(flush, 300); renderRefs();
+    if (!store.fichas.length) store.fichas = [fichaNueva()]; store.sel = store.fichas[0].id; state.cliModo = 'inicio'; lsSave(); setEstado(store.col ? 'guardando' : 'local'); clearTimeout(wTimer); wTimer = setTimeout(flush, 300); renderRefs(); window.scrollTo(0, 0);
   }
   else if (act === 'xlsx') exportar(b.dataset.m, b.dataset.a, b.dataset.fmt);
   else if (act === 'fmt') { dest.fmt = b.dataset.v; dest.msg = null; destSave(); renderRefs(); }
