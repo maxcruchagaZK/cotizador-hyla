@@ -885,7 +885,7 @@ dest.msg = null; dest.msgFor = null;
 const destSave = () => { try { localStorage.setItem(DESTKEY, JSON.stringify({ email: dest.email, wa: dest.wa, alcance: dest.alcance, dl: dest.dl, fmt: dest.fmt })); } catch (e) {} };
 function mensajeDe(f) {
   const nom = f.cliente || 'sin nombre', n = nComp(f);
-  if (dest.alcance === 'precio') return f.cot ? 'Hola, aquí está la cotización ' + (f.cot.equipo || 'Hyla EST') + ' para ' + nom + '.\nPrecio final: ' + clp(f.cot.final) + '\n' + f.cot.pago + ' · ' + f.cot.plan : 'Hola, aquí está la cotización Hyla para ' + nom + '.';
+  if (dest.alcance === 'precio') { const r = f.res ? '\nResultado: ' + RES[f.res] : ''; return f.cot ? 'Hola, aquí está la cotización ' + (f.cot.equipo || 'Hyla EST') + ' para ' + nom + '.' + r + '\nPrecio final: ' + clp(f.cot.final) + '\n' + f.cot.pago + ' · ' + f.cot.plan : 'Hola, aquí está la cotización Hyla para ' + nom + '.' + r; }
   if (dest.alcance === 'referidos') return 'Hola, aquí están los referidos de la visita con ' + nom + '.\n' + n + (n === 1 ? ' referido completo' : ' referidos completos') + '.';
   const l = ['Hola, aquí está la información del cliente ' + nom + '.'];
   if (f.res) l.push('Resultado: ' + RES[f.res]);
@@ -1419,6 +1419,12 @@ async function pdfMovil(fs, alc) {
     font(8.5, false); doc.setTextColor(226, 216, 207); doc.text(limpia(tipo + ' · ' + fechaCL(hoy())), M, 16);
     font(10.5, true); doc.setTextColor(255, 255, 255); doc.text(doc.splitTextToSize(limpia(f.cliente || 'Cliente sin nombre'), CW)[0], M, 22);
     y = 31;
+    { // Resultado de la visita, bien visible
+      const R = { compro: ['Compró', [46, 125, 50]], no: ['No compró', [110, 101, 95]], pend: ['Pendiente', [183, 121, 31]] }[f.res];
+      if (R) { doc.setFillColor(...R[1]); doc.rect(M, y, CW, 13, 'F'); font(8, false); doc.setTextColor(255, 255, 255); doc.text('Resultado de la visita', M + 4, y + 5); font(13, true); doc.text(R[0], M + 4, y + 10.6); }
+      else { doc.setDrawColor(...LINE); doc.setLineWidth(0.4); doc.rect(M, y, CW, 13, 'S'); font(8, false); doc.setTextColor(...MUTE); doc.text('Resultado de la visita', M + 4, y + 5); font(11, true); doc.text('Sin marcar', M + 4, y + 10.4); }
+      y += 17;
+    }
     if (alc !== 'referidos') {
       titulo('Cliente');
       dato('Nombre', f.cliente || [f.senora, f.senor].filter(Boolean).join(' y '));
