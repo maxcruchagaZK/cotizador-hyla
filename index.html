@@ -279,6 +279,7 @@ body:not(.has-sample) .panel.carton{display:none}
 @media (min-width:600px){.calrow{grid-template-columns:1fr 1fr}}
 .ini.pend b{color:var(--rust)}
 .vlist.pl{max-height:none;overflow:visible}
+.rana{font-size:1.05em}
 .pv{align-items:flex-start;flex-shrink:0;padding:12px 14px}.pv b{font-size:17px}.pv small{line-height:1.35}
 .vis{flex-shrink:0}.pv>span:first-child{display:flex;flex-direction:column;gap:3px;min-width:0}
 .cuando{font-style:normal;font-weight:700;font-size:14px;color:var(--ink)}
@@ -1035,7 +1036,7 @@ function renderDatos(f) {
   const cita = F('citaPor', 'Cita realizada por', { cls: 'wide' }) + F('directora', 'Directora de marketing', { cls: 'wide' }) + elige('con', [['senora', 'Señora'], ['senor', 'Señor']], 'Cita con') + D('fechaCita', 'Fecha de la cita');
   const guardadas = store.fichas.filter(x => !esVacia(x));
   const lista = guardadas.slice().sort((a, b) => porFecha(b, a)).map(x =>
-    `<button class="vis" data-key="v-${x.id}" data-act="ficha" data-id="${x.id}" data-s="${esc(textoBusca(x))}" aria-pressed="${x.id === f.id}"${coincide(x, state.q) ? '' : ' hidden'}><span><b>${esc(x.cliente || (esVacia(x) ? 'Visita nueva' : 'Sin nombre'))}</b><small>${lineaVisita(x)}</small></span><span class="pr">${x.cot ? clp(x.cot.final) : ''}</span></button>`).join('');
+    `<button class="vis" data-key="v-${x.id}" data-act="ficha" data-id="${x.id}" data-s="${esc(textoBusca(x))}" aria-pressed="${x.id === f.id}"${coincide(x, state.q) ? '' : ' hidden'}><span><b>${x.res === 'compro' ? '<span class="rana" role="img" aria-label="Compró">🐸</span> ' : ''}${esc(x.cliente || (esVacia(x) ? 'Visita nueva' : 'Sin nombre'))}</b><small>${lineaVisita(x)}</small></span><span class="pr">${x.cot ? clp(x.cot.final) : ''}</span></button>`).join('');
   const cotPanel = f.cot
     ? `<div class="panel"><h2>Cotización de esta visita</h2><div class="cotsum"><div><small>Precio final</small><b>${clp(f.cot.final)}</b></div><div><small>Ahorro</small><b class="g">${clp(f.cot.ahorro)}</b></div><div class="w"><small>Equipo</small><b>${esc(f.cot.equipo || 'Hyla EST')}</b>${f.cot.comision ? '<span>Tu comisión por extras: ' + clp(f.cot.comision) + '</span>' : ''}</div><div class="w"><small>Forma de pago</small><b>${esc(f.cot.pago)}</b><span>${esc(f.cot.plan)}</span></div></div><button class="btn" data-key="abrir" data-act="abrir" data-id="${f.id}">Abrir en el cotizador</button></div>`
     : `<div class="panel"><h2>Cotización de esta visita</h2><p class="lead">Todavía no hay cotización guardada. Haz la cotización y toca "Guardar visita".</p><button class="btn" data-key="ircot" data-act="view" data-v="cot">Ir al cotizador</button></div>`;
@@ -1060,7 +1061,7 @@ function renderDatos(f) {
   if (modo === 'antiguo') {
     $('datos').innerHTML = `<div class="panel"><div class="rtop"><button class="btn mini volver" data-key="clinicio" data-act="clinicio">← Volver</button><h2 style="flex:1">Clientes guardados</h2></div>
       <div class="buscar"><input type="search" id="buscar" data-key="buscar" data-q="1" value="${esc(state.q || '')}" placeholder="Buscar por nombre, teléfono, dirección o fecha" aria-label="Buscar cliente" autocomplete="off"></div>
-      <div class="vlist" role="group" aria-label="Clientes guardados">${lista}</div><p class="hint2" id="sinres"${guardadas.some(x => coincide(x, state.q)) ? ' hidden' : ''}>No hay clientes que coincidan.</p></div>`;
+      <div class="vlist pl" role="group" aria-label="Clientes guardados">${lista}</div><p class="hint2" id="sinres"${guardadas.some(x => coincide(x, state.q)) ? ' hidden' : ''}>No hay clientes que coincidan.</p></div>`;
     return;
   }
   $('datos').innerHTML = `
